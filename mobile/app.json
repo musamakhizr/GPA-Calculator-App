@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "GPA Calculator",
+    "slug": "gpa-calculator",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#dff4ff",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.portfolioapps.gpacalculator"
+    },
+    "android": {
+      "package": "com.portfolioapps.gpacalculator",
+      "adaptiveIcon": {
+        "backgroundColor": "#0077d9",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-sqlite"
+    ]
+  }
+}
