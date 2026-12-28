@@ -16,19 +16,24 @@ export type Grade = keyof typeof GRADE_POINTS;
 export const GRADES = Object.keys(GRADE_POINTS) as Grade[];
 export const BEST_GPA = GRADE_POINTS.A;
 
-export type Subject = { id: number; name: string; hours: number; grade: Grade };
+/** Without a grade the course is still running. It does not count yet. */
+export type Course = { id: number; semesterId: number; name: string; hours: number; grade: Grade | null };
 
-type Course = Pick<Subject, 'hours' | 'grade'>;
+export type GradedCourse = { hours: number; grade: Grade };
 
-export function creditHours(courses: Pick<Subject, 'hours'>[]): number {
+export function creditHours(courses: { hours: number }[]): number {
   return courses.reduce((sum, course) => sum + course.hours, 0);
 }
 
-/** Every credit hour counts once, so a 4-hour subject matters more than a 2-hour one. */
-export function gpa(courses: Course[]): number {
+/** Every credit hour counts once, so a 4-hour course matters more than a 2-hour one. */
+export function gpa(courses: GradedCourse[]): number {
   const hours = creditHours(courses);
   if (hours === 0) return 0;
   return courses.reduce((sum, course) => sum + course.hours * GRADE_POINTS[course.grade], 0) / hours;
+}
+
+export function hasGrade<Item extends { grade: Grade | null }>(course: Item): course is Item & { grade: Grade } {
+  return course.grade !== null;
 }
 
 export function encouragement(value: number): string {
